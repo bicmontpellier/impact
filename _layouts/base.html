@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.data.site.titre }}</title>
+<meta name="description" content="{{ site.data.site.introduction | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/impact.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c9594b'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='white'%3EI%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Accueil, {{ site.data.site.titre }}">
+      <img src="{{ '/assets/logo-bic.jpg' | relative_url }}" alt="Montpellier BIC" width="98" height="42">
+      <span><span class="mark">IMPACT<span>.</span></span><small>{{ site.data.site.sous_titre }}</small></span>
+    </a>
+    <span class="spacer"></span>
+    {% if site.data.site.lien_impact_score != "" %}<a class="btn btn-alert" href="{{ site.data.site.lien_impact_score }}">Faire mon Impact Score</a>{% endif %}
+  </div>
+  <nav class="main" aria-label="Menu principal"><div class="wrap">
+    <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Les 3 piliers</a>
+    <a href="{{ '/actions/' | relative_url }}"{% if page.url == "/actions/" %} aria-current="page"{% endif %}>Les actions</a>
+    <a href="{{ '/ressources/' | relative_url }}"{% if page.url == "/ressources/" %} aria-current="page"{% endif %}>Ressources</a>
+  </div></nav>
+</header>
+<main class="wrap" id="contenu">
+{{ content }}
+</main>
+<footer><div class="wrap">
+  <div><h3>{{ site.data.site.titre }}</h3><p>{{ site.data.site.contact_texte | escape }}</p></div>
+  <div><h3>Liens utiles</h3><ul>{% for r in site.data.site.ressources limit:3 %}<li><a href="{{ r.lien }}">{{ r.titre | escape }}</a></li>{% endfor %}</ul></div>
+  <div><h3>Le site</h3><ul><li><a href="{{ '/actions/' | relative_url }}">Les actions</a></li><li><a href="{{ '/ressources/' | relative_url }}">Ressources</a></li></ul></div>
+</div></footer>
+</body>
+</html>

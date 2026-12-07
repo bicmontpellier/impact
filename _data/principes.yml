@@ -1,0 +1,61 @@
+# Les 20 principes d'action de l'Impact Score (fixes)
+- num: 1
+  nom: "L'inclusion des travailleurs éloignés de l'emploi"
+  pilier: 1
+- num: 2
+  nom: "Soutien de publics fragiles"
+  pilier: 1
+- num: 3
+  nom: "Égalité femmes-hommes"
+  pilier: 1
+- num: 4
+  nom: "Intégration des jeunes et des seniors"
+  pilier: 1
+- num: 5
+  nom: "Mesure de l'empreinte carbone"
+  pilier: 1
+- num: 6
+  nom: "Réduction de l'empreinte carbone"
+  pilier: 1
+- num: 7
+  nom: "Biodiversité et ressources naturelles"
+  pilier: 1
+- num: 8
+  nom: "Économie locale et circulaire"
+  pilier: 1
+- num: 9
+  nom: "Parties prenantes dans les instances de décision"
+  pilier: 2
+- num: 10
+  nom: "Place des salariés dans la décision"
+  pilier: 2
+- num: 11
+  nom: "Progression des salariés"
+  pilier: 2
+- num: 12
+  nom: "Stabilité au travail"
+  pilier: 2
+- num: 13
+  nom: "Partage de la valeur entre les parties prenantes"
+  pilier: 2
+- num: 14
+  nom: "Écarts de rémunération"
+  pilier: 2
+- num: 15
+  nom: "Placements financiers responsables"
+  pilier: 3
+- num: 16
+  nom: "Mécénat"
+  pilier: 3
+- num: 17
+  nom: "Mission sociale ou écologique liée aux ODD"
+  pilier: 3
+- num: 18
+  nom: "Mesure de l'impact au cœur de l'activité"
+  pilier: 3
+- num: 19
+  nom: "Labels, agréments, certifications, scores"
+  pilier: 3
+- num: 20
+  nom: "Achats durables et inclusifs"
+  pilier: 3

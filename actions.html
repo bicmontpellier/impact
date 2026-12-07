@@ -1,0 +1,55 @@
+---
+layout: base
+title: Les actions
+permalink: /actions/
+---
+<section class="view">
+  <div class="page-head"><span class="crumb"><a href="{{ '/' | relative_url }}">Accueil</a> / Les actions</span><h1>Les actions pour s'inspirer</h1><p>Des actions concrètes déjà mises en place par d'autres entreprises, classées selon les 20 principes de l'Impact Score.</p></div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Rechercher : vélo, label, handicap…" aria-label="Rechercher une action">
+    <select id="f-pil" aria-label="Filtrer par pilier"><option value="">Tous les piliers</option>{% for p in site.data.piliers %}<option value="{{ p.num }}">{{ p.num }}. {{ p.nom }}</option>{% endfor %}</select>
+    <select id="f-pr" aria-label="Filtrer par principe"><option value="">Tous les principes</option>{% for p in site.data.principes %}<option value="{{ p.num }}" data-pil="{{ p.pilier }}">{{ p.num }}. {{ p.nom }}</option>{% endfor %}</select>
+  </div>
+  <div class="meta" id="count" aria-live="polite">{{ site.actions | size }} actions</div>
+  <div class="res-list">
+    {% assign L = site.actions | sort: "principe" %}{% for a in L %}{% assign pr = site.data.principes | where: "num", a.principe | first %}
+    <article class="res pil-{{ pr.pilier }}" data-pil="{{ pr.pilier }}" data-pr="{{ a.principe }}" data-text="{{ a.titre | escape }} {{ a.quoi | escape }}">
+      <span class="kind">P{{ a.principe }}</span>
+      <div><h3>{{ a.titre | escape }}</h3><span class="meta">Pilier {{ pr.pilier }} · {{ pr.nom }}</span>
+        <details><summary>Voir la fiche</summary><div class="fiche">
+          {% if a.quoi != "" %}<h4>C'est quoi ?</h4><p class="lk">{{ a.quoi | escape }}</p>{% endif %}
+          {% if a.en_plus != "" %}<h4>En plus !</h4><p class="lk">{{ a.en_plus | escape }}</p>{% endif %}
+          {% if a.exemples != "" %}<h4>Exemples</h4><p class="lk">{{ a.exemples | escape }}</p>{% endif %}
+          {% if a.contact != "" %}<h4>Qui contacter ?</h4><p class="lk">{{ a.contact | escape }}</p>{% endif %}
+          {% if a.quoi == "" and a.en_plus == "" and a.exemples == "" and a.contact == "" %}<p>Fiche à compléter.</p>{% endif %}
+        </div></details>
+      </div>
+    </article>
+    {% endfor %}
+    <div class="empty" id="empty" hidden>Aucune action ne correspond. Essayez un autre mot ou retirez un filtre.</div>
+  </div>
+</section>
+<script>
+(function(){
+  var q=document.getElementById('q'),fp=document.getElementById('f-pil'),fr=document.getElementById('f-pr');
+  var items=[].slice.call(document.querySelectorAll('.res'));
+  var opts=[].slice.call(fr.options).slice(1);
+  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+  // Rend les adresses web cliquables dans les fiches
+  [].slice.call(document.querySelectorAll('.lk')).forEach(function(p){
+    var t=p.textContent;p.textContent='';var re=/https?:\/\/[^\s,]+/g,last=0,m;
+    while((m=re.exec(t))){p.appendChild(document.createTextNode(t.slice(last,m.index)));var a=document.createElement('a');a.href=m[0];a.textContent=m[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');a.rel='noopener';p.appendChild(a);last=re.lastIndex}
+    p.appendChild(document.createTextNode(t.slice(last)));
+  });
+  var p=new URLSearchParams(location.search);if(p.get('pilier'))fp.value=p.get('pilier');if(p.get('principe'))fr.value=p.get('principe');
+  function run(){
+    opts.forEach(function(o){o.hidden=!!fp.value&&o.dataset.pil!==fp.value});
+    if(fr.value&&fp.value&&fr.selectedOptions[0].dataset.pil!==fp.value)fr.value='';
+    var s=norm(q.value.trim()),n=0;
+    items.forEach(function(it){var ok=(!fp.value||it.dataset.pil===fp.value)&&(!fr.value||it.dataset.pr===fr.value)&&(!s||norm(it.dataset.text).indexOf(s)>-1);it.hidden=!ok;if(ok)n++});
+    document.getElementById('count').textContent=n+(n>1?' actions':' action');
+    document.getElementById('empty').hidden=n>0;
+  }
+  q.addEventListener('input',run);fp.addEventListener('change',run);fr.addEventListener('change',run);run();
+})();
+</script>

@@ -1,0 +1,11 @@
+---
+layout: base
+title: Ressources
+permalink: /ressources/
+---
+<section class="view">
+  <div class="page-head"><span class="crumb"><a href="{{ '/' | relative_url }}">Accueil</a> / Ressources</span><h1>Pour aller plus loin</h1><p>Les plateformes et réseaux pour mesurer, améliorer et faire connaître l'impact de votre entreprise.</p></div>
+  <div class="grid3">
+    {% for r in site.data.site.ressources %}<article class="card"><h3>{{ r.titre | escape }}</h3><p>{{ r.texte | escape }}</p><a class="more" href="{{ r.lien }}">Ouvrir →</a></article>{% endfor %}
+  </div>
+</section>

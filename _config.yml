@@ -1,5 +1,6 @@
 title: Mesurer et valoriser son impact
 lang: fr
+baseurl: /impact
 collections:
   actions:
     output: false
