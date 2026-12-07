@@ -1,0 +1,85 @@
+# Configuration de l'interface d'administration (Sveltia CMS)
+locale: fr
+backend:
+  name: github
+  repo: romL-lab/impact
+  branch: main
+  commit_messages:
+    create: "Ajout de {{collection}} « {{slug}} »"
+    update: "Modification de {{collection}} « {{slug}} »"
+    delete: "Suppression de {{collection}} « {{slug}} »"
+    uploadMedia: "Ajout du fichier {{path}}"
+    deleteMedia: "Suppression du fichier {{path}}"
+media_folder: assets/uploads
+public_folder: /impact/assets/uploads
+site_url: https://roml-lab.github.io/impact/
+display_url: https://roml-lab.github.io/impact/
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+  - name: actions
+    label: Actions
+    label_singular: Action
+    description: "Les actions concrètes, classées par principe de l'Impact Score."
+    folder: _actions
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{titre}}"
+    identifier_field: titre
+    summary: "{{principe}}. {{titre}}"
+    sortable_fields: [titre, principe]
+    view_groups:
+      - label: Principe
+        field: principe
+    fields:
+      - { name: titre, label: "Titre de l'action", widget: string }
+      - name: principe
+        label: "Principe de l'Impact Score"
+        widget: select
+        options:
+          - { label: "1. L'inclusion des travailleurs éloignés de l'emploi (pilier 1)", value: 1 }
+          - { label: "2. Soutien de publics fragiles (pilier 1)", value: 2 }
+          - { label: "3. Égalité femmes-hommes (pilier 1)", value: 3 }
+          - { label: "4. Intégration des jeunes et des seniors (pilier 1)", value: 4 }
+          - { label: "5. Mesure de l'empreinte carbone (pilier 1)", value: 5 }
+          - { label: "6. Réduction de l'empreinte carbone (pilier 1)", value: 6 }
+          - { label: "7. Biodiversité et ressources naturelles (pilier 1)", value: 7 }
+          - { label: "8. Économie locale et circulaire (pilier 1)", value: 8 }
+          - { label: "9. Parties prenantes dans les instances de décision (pilier 2)", value: 9 }
+          - { label: "10. Place des salariés dans la décision (pilier 2)", value: 10 }
+          - { label: "11. Progression des salariés (pilier 2)", value: 11 }
+          - { label: "12. Stabilité au travail (pilier 2)", value: 12 }
+          - { label: "13. Partage de la valeur entre les parties prenantes (pilier 2)", value: 13 }
+          - { label: "14. Écarts de rémunération (pilier 2)", value: 14 }
+          - { label: "15. Placements financiers responsables (pilier 3)", value: 15 }
+          - { label: "16. Mécénat (pilier 3)", value: 16 }
+          - { label: "17. Mission sociale ou écologique liée aux ODD (pilier 3)", value: 17 }
+          - { label: "18. Mesure de l'impact au cœur de l'activité (pilier 3)", value: 18 }
+          - { label: "19. Labels, agréments, certifications, scores (pilier 3)", value: 19 }
+          - { label: "20. Achats durables et inclusifs (pilier 3)", value: 20 }
+      - { name: quoi, label: "C'est quoi ?", widget: text, required: false }
+      - { name: en_plus, label: "En plus ! (aides, coûts, liens)", widget: text, required: false }
+      - { name: exemples, label: "Exemples (entreprises, liens)", widget: text, required: false }
+      - { name: contact, label: "Qui contacter ?", widget: text, required: false }
+  - name: pages
+    label: Textes du site
+    files:
+      - name: accueil
+        label: "Accueil, ressources et pied de page"
+        file: _data/site.yml
+        fields:
+          - { name: titre, label: "Titre du site", widget: string }
+          - { name: introduction, label: "Texte d'introduction", widget: text }
+          - { name: bon_a_savoir, label: "Encadré « Bon à savoir » (laisser vide pour le masquer)", widget: text, required: false }
+          - { name: contact_texte, label: "Texte du pied de page", widget: text }
+          - name: ressources
+            label: "Pour aller plus loin"
+            label_singular: Ressource
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Description, widget: string }
+              - { name: lien, label: "Lien (adresse web)", widget: string }

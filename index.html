@@ -1,0 +1,176 @@
+---
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ site.data.site.titre }} | BIC de Montpellier</title>
+<meta name="description" content="{{ site.data.site.introduction | truncate: 155 | escape }}">
+<link rel="icon" href="assets/logo-bic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, institutionnel et chaleureux (BIC de Montpellier)
+   IDEA le référentiel Impact Score : 3 piliers, 20 principes, 122 actions concrètes
+   PICTURE les 3 piliers en colonnes de couleur, chaque principe en barre proportionnelle à son nombre d'actions
+   COLOUR blanc, encre #282525, corail #FA736A, bordeaux #9C3C3D, turquoise et jaune en piliers
+   TYPE Montserrat (substitut web de Gotham) + Arial
+   LAYOUT titre en haut, piliers en 3 colonnes ; mobile : piliers empilés, catalogue en une colonne */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1919);--ink:light-dark(#282525,#f2f2f2);--soft:light-dark(#5a5555,#c9c4c4);--coral:#FA736A;--bord:#9C3C3D;--p1:#7CCDD7;--p2:#F4C44E;--p3:#FA736A;--petrole:light-dark(#1E5C70,#7CCDD7);--gris:light-dark(#F2F2F2,#262323);--peche:light-dark(#F7E3D0,#3a2b24);--line:light-dark(#e2dede,#3a3636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.nav a,.btn,.num,.chip{font-family:Montserrat,Arial,sans-serif}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-weight:700;font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 12px}
+h3{font-weight:700;font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px}
+a{color:var(--petrole)}
+.band{padding-block:clamp(36px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+header .in{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-content:space-between}
+.logo{height:44px;width:auto;display:block}
+:root[data-theme=dark] .logo{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1) hue-rotate(180deg)}}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--coral)}
+.btn{display:inline-block;background:var(--coral);color:#282525;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 26px;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#f85d52}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:70ch}
+.alert{background:var(--peche);border-radius:16px;padding:14px 20px;margin:18px 0 28px;max-width:70ch}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pil{border-radius:18px;padding:20px;color:#282525;display:flex;flex-direction:column;gap:10px}
+.pil.a{background:var(--p1)}.pil.b{background:var(--p2)}.pil.c{background:var(--p3)}
+.pil .k{font:800 13px Montserrat,Arial;opacity:.7}
+.pil h3{font-size:22px;margin:0}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:rgba(255,255,255,.55);border:0;border-radius:10px;padding:8px 10px;text-align:left;font:14px/1.3 Arial;color:#282525;cursor:pointer}
+.pr:hover{background:#fff}
+.pr .bar{grid-column:1/-1;height:5px;border-radius:3px;background:#282525;opacity:.75}
+.pr b{font:800 14px Montserrat,Arial;white-space:nowrap}
+.ressources{background:var(--gris)}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.res a{display:block;background:var(--bg);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);border-bottom:4px solid var(--coral)}
+.res a:hover{border-color:var(--bord)}
+.res span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=search]{font:16px Arial;padding:10px 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+input[type=search]{flex:1;min-width:12em}
+select{max-width:100%}
+.count{color:var(--soft);font-size:15px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:14px}
+.card{text-align:left;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:16px 18px;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:8px}
+.card:hover{box-shadow:0 2px 0 var(--c)}
+.card h3{font-size:16px;margin:0}
+.card small{color:var(--soft);font-size:13px}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(680px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(40,37,37,.55)}
+.dh{padding:22px 24px;color:#282525;display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dh h2{font-size:24px;margin:6px 0 0}
+.dh small{font:700 13px Montserrat,Arial}
+.x{background:rgba(255,255,255,.6);border:0;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;flex:none}
+.db{padding:8px 24px 24px}
+.db h4{font:700 15px Montserrat,Arial;margin:16px 0 4px;color:var(--bord)}
+:root[data-theme=dark] .db h4{color:var(--coral)}
+.db p{margin:0;overflow-wrap:anywhere}
+footer{background:var(--bord);color:#fff}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer h3{color:#fff}
+footer p,footer li{font-size:15px;color:#f6dede}
+footer a{color:#fff}
+footer ul{list-style:none;padding:0;margin:0}
+.legal{border-top:1px solid rgba(255,255,255,.25);margin-top:28px;padding-top:14px;font-size:13px;color:#f0caca}
+.note{background:var(--p2);color:#282525;font-size:14px;text-align:center;padding:8px 16px}
+@media(max-width:900px){.pillars{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}.nav{font-size:14px;gap:2px 14px}.logo{height:36px}}
+</style>
+
+</head>
+<body>
+<header><div class="in">
+  <img class="logo" src="assets/logo-bic.png" alt="Montpellier Méditerranée Métropole et BIC de Montpellier">
+  <nav class="nav"><a href="#piliers">Les 3 piliers</a><a href="#actions">Les actions</a><a href="#ressources">Ressources</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="band" id="piliers"><div class="in">
+  <h1>{{ site.data.site.titre | escape }}</h1>
+  <p class="lead">{{ site.data.site.introduction | escape }}</p>
+  {% if site.data.site.bon_a_savoir != "" %}<p class="alert"><strong>Bon à savoir :</strong> {{ site.data.site.bon_a_savoir | escape }}</p>{% endif %}
+  <h2>Les 3 piliers de l'Impact Score</h2>
+  <p class="count">20 principes d'action et <span id="total"></span> actions concrètes mises en place par d'autres entreprises. Cliquez sur un principe pour voir ses actions.</p>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band" id="actions" style="padding-top:0"><div class="in">
+  <h2>Les actions pour s'inspirer</h2>
+  <div class="tools">
+    <button class="chip" data-pil="0" aria-pressed="true">Toutes</button>
+    <button class="chip" data-pil="1" aria-pressed="false">Impacts négatifs</button>
+    <button class="chip" data-pil="2" aria-pressed="false">Pouvoir et valeur</button>
+    <button class="chip" data-pil="3" aria-pressed="false">Impact positif</button>
+    <select id="princ" aria-label="Principe"></select>
+    <input type="search" id="q" placeholder="Rechercher une action (vélo, label, handicap…)">
+  </div>
+  <p class="count" id="n"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band ressources" id="ressources"><div class="in">
+  <h2>Pour aller plus loin</h2>
+  <div class="res">
+{% for r in site.data.site.ressources %}    <a href="{{ r.lien }}"><h3>{{ r.titre | escape }}</h3><span>{{ r.texte | escape }}</span></a>
+{% endfor %}  </div>
+</div></section>
+
+<dialog id="dlg"><div class="dh" id="dh"><div><small id="dp"></small><h2 id="dt"></h2></div><button class="x" id="dx" aria-label="Fermer">×</button></div><div class="db" id="db"></div></dialog>
+
+<footer class="band" id="contact"><div class="in">
+  <div><h3>BIC de Montpellier</h3><p>{{ site.data.site.contact_texte | escape }}</p></div>
+  <div><h3>Le site</h3><ul><li><a href="#piliers">Les 3 piliers</a></li><li><a href="#actions">Les actions</a></li><li><a href="#ressources">Ressources</a></li></ul></div>
+  <div><h3>Liens</h3><ul><li><a href="https://montpellierimpact.fr/">Montpellier Impact</a></li><li><a href="https://impactfrance.eco/">Impact France</a></li></ul></div>
+</div><div class="in legal">Site mis à jour par l'équipe du BIC de Montpellier</div></footer>
+
+<script>
+{
+const A=[{% assign L = site.actions | sort: "principe" %}{% for a in L %}{"t":{{ a.titre | jsonify }},"p":{{ a.principe | default: 0 }},"q":{{ a.quoi | jsonify }},"plus":{{ a.en_plus | jsonify }},"ex":{{ a.exemples | jsonify }},"qui":{{ a.contact | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}];
+const PIL=[null,{n:"Limitation des impacts négatifs",c:"var(--p1)",r:[1,8]},{n:"Partage du pouvoir et de la valeur",c:"var(--p2)",r:[9,14]},{n:"Stratégie à impact positif",c:"var(--p3)",r:[15,20]}];
+const PR={1:"L'inclusion des travailleurs éloignés de l'emploi",2:"Soutien de publics fragiles",3:"Égalité femmes-hommes",4:"Intégration des jeunes et des seniors",5:"Mesure de l'empreinte carbone",6:"Réduction de l'empreinte carbone",7:"Biodiversité et ressources naturelles",8:"Économie locale et circulaire",9:"Parties prenantes dans les instances de décision",10:"Place des salariés dans la décision",11:"Progression des salariés",12:"Stabilité au travail",13:"Partage de la valeur entre les parties prenantes",14:"Écarts de rémunération",15:"Placements financiers responsables",16:"Mécénat",17:"Mission sociale ou écologique liée aux ODD",18:"Mesure de l'impact au cœur de l'activité",19:"Labels, agréments, certifications, scores",20:"Achats durables et inclusifs"};
+const pilOf=p=>p<=8?1:p<=14?2:3;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=s=>esc(s).replace(/https?:\/\/[^\s,]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}</a>`).replace(/\n/g,'<br>');
+const cnt={};A.forEach(a=>cnt[a.p]=(cnt[a.p]||0)+1);
+const max=Math.max(...Object.values(cnt));
+document.getElementById('total').textContent=A.length;
+document.getElementById('pillars').innerHTML=[1,2,3].map(i=>{const P=PIL[i];let rows='';for(let p=P.r[0];p<=P.r[1];p++)rows+=`<button class="pr" data-p="${p}"><span>${p}. ${esc(PR[p])}</span><b>${cnt[p]||0}</b><span class="bar" style="width:${(cnt[p]||0)/max*100}%"></span></button>`;return `<div class="pil ${'abc'[i-1]}"><div class="k">Pilier ${i}</div><h3>${P.n}</h3>${rows}</div>`}).join('');
+const sel=document.getElementById('princ');
+let st={pil:0,p:0,q:''};
+function opts(){const r=st.pil?PIL[st.pil].r:[1,20];let h='<option value="0">Tous les principes</option>';for(let p=r[0];p<=r[1];p++)h+=`<option value="${p}">${p}. ${esc(PR[p])}</option>`;sel.innerHTML=h;sel.value=st.p}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function render(){const q=norm(st.q);const L=A.map((a,i)=>[a,i]).filter(([a])=>(!st.pil||pilOf(a.p)===st.pil)&&(!st.p||a.p===st.p)&&(!q||norm(a.t+' '+a.q).includes(q)));
+document.getElementById('n').textContent=L.length+(L.length>1?' actions':' action');
+document.getElementById('grid').innerHTML=L.length?L.map(([a,i])=>`<button class="card" data-i="${i}" style="--c:${PIL[pilOf(a.p)].c}"><small>${a.p}. ${esc(PR[a.p])}</small><h3>${esc(a.t)}</h3></button>`).join(''):'<div class="empty">Aucune action ne correspond. Essayez un autre mot ou un autre principe.</div>';
+document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.pil===st.pil))}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{st.pil=+c.dataset.pil;st.p=0;opts();render()});
+sel.onchange=()=>{st.p=+sel.value;render()};
+document.getElementById('q').oninput=e=>{st.q=e.target.value;render()};
+document.getElementById('pillars').onclick=e=>{const b=e.target.closest('.pr');if(!b)return;st.p=+b.dataset.p;st.pil=pilOf(st.p);st.q='';document.getElementById('q').value='';opts();render();document.getElementById('actions').scrollIntoView({behavior:'smooth'})};
+const dlg=document.getElementById('dlg');
+document.getElementById('grid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const a=A[+b.dataset.i];
+document.getElementById('dh').style.background=PIL[pilOf(a.p)].c;document.getElementById('dp').textContent=`Pilier ${pilOf(a.p)} · Principe ${a.p}. ${PR[a.p]}`;document.getElementById('dt').textContent=a.t;
+const F=[["C'est quoi ?",a.q],["En plus !",a.plus],["Exemples",a.ex],["Qui contacter ?",a.qui]].filter(f=>f[1]);
+document.getElementById('db').innerHTML=F.length?F.map(f=>`<h4>${f[0]}</h4><p>${link(f[1])}</p>`).join(''):'<h4>Fiche à compléter</h4><p>Cette action n\'a pas encore de description.</p>';
+dlg.showModal()};
+document.getElementById('dx').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+opts();render();
+}
+</script>
+</body>
+</html>
