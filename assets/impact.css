@@ -1,14 +1,26 @@
-/* Ajouts propres au site Impact : uniquement des couleurs et composants du site SECO */
+/* Ajouts propres au site Impact : structure SECO, couleur dominante verte (jauge du bandeau) */
+:root{--teal:#2f6b45;--teal-soft:#e2efe5;--coral:#2f8a4f;--coral-soft:#e2f1e6;--on-accent:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--teal:#8fd3a6;--teal-soft:#1d3326;--coral:#6cc58a;--coral-soft:#1d3326;--on-accent:#0f1f14}}
+:root[data-theme="dark"]{--teal:#8fd3a6;--teal-soft:#1d3326;--coral:#6cc58a;--coral-soft:#1d3326;--on-accent:#0f1f14}
+.brand .mark{display:inline-flex;align-items:center;gap:4px;color:var(--teal)}
+.brand .mark .leaf{color:var(--coral)}
 .banner img{object-position:center 25%}
 .ref .name{font-size:1.35rem}
-.pil-1{--pc:var(--teal)}.pil-2{--pc:var(--sky)}.pil-3{--pc:var(--coral)}
+.pil-1{--pc:#2f6b45}.pil-2{--pc:#1E5C70}.pil-3{--pc:#c9594b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pil-1{--pc:#8fd3a6}:root:not([data-theme="light"]) .pil-2{--pc:#7CCDD7}:root:not([data-theme="light"]) .pil-3{--pc:#ef8a7c}}
+:root[data-theme="dark"] .pil-1{--pc:#8fd3a6}:root[data-theme="dark"] .pil-2{--pc:#7CCDD7}:root[data-theme="dark"] .pil-3{--pc:#ef8a7c}
 .door{border-top:5px solid var(--pc)}
 .door b{color:var(--ink)}
+.pil-top{display:flex;align-items:center;gap:10px;color:var(--pc)}
+.door .box-label{color:var(--pc);border-color:var(--pc)}
 .filters{grid-template-columns:1fr auto auto}
 .res{grid-template-columns:64px 1fr;align-items:start}
+.res .kind{background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc);display:grid;gap:2px;align-content:center;justify-items:center}
+.res .kind span{font-size:.8rem}
 .res details{margin-top:6px}
 .res summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.95rem}
 .fiche{display:grid;gap:4px;margin-top:8px}
 .fiche h4{font-family:var(--display);font-size:1.05rem;margin:8px 0 0;color:var(--ink)}
 .fiche p{overflow-wrap:anywhere}
 @media(max-width:720px){.filters{grid-template-columns:1fr}}
+.brand .mark > span{margin-left:-4px}

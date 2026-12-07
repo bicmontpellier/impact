@@ -18,7 +18,7 @@
   <div class="wrap bar">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Accueil, {{ site.data.site.titre }}">
       <img src="{{ '/assets/logo-bic.jpg' | relative_url }}" alt="Montpellier BIC" width="98" height="42">
-      <span><span class="mark">IMPACT<span>.</span></span><small>{{ site.data.site.sous_titre }}</small></span>
+      <span><span class="mark"><svg class="leaf" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/></svg>IMPACT<span>.</span></span><small>{{ site.data.site.sous_titre }}</small></span>
     </a>
     <span class="spacer"></span>
     {% if site.data.site.lien_impact_score != "" %}<a class="btn btn-alert" href="{{ site.data.site.lien_impact_score }}">Faire mon Impact Score</a>{% endif %}

@@ -14,7 +14,7 @@ permalink: /actions/
   <div class="res-list">
     {% assign L = site.actions | sort: "principe" %}{% for a in L %}{% assign pr = site.data.principes | where: "num", a.principe | first %}
     <article class="res pil-{{ pr.pilier }}" data-pil="{{ pr.pilier }}" data-pr="{{ a.principe }}" data-text="{{ a.titre | escape }} {{ a.quoi | escape }}">
-      <span class="kind">P{{ a.principe }}</span>
+      <span class="kind">{% include icone-pilier.html n=pr.pilier %}<span>P{{ a.principe }}</span></span>
       <div><h3>{{ a.titre | escape }}</h3><span class="meta">Pilier {{ pr.pilier }} · {{ pr.nom }}</span>
         <details><summary>Voir la fiche</summary><div class="fiche">
           {% if a.quoi != "" %}<h4>C'est quoi ?</h4><p class="lk">{{ a.quoi | escape }}</p>{% endif %}

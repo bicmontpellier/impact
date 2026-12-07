@@ -21,7 +21,7 @@ title: Accueil
   <div class="section-head" id="piliers"><div><h2>Les 3 piliers de l'Impact Score</h2><p>Chaque pilier regroupe des principes d'action, illustrés par des actions concrètes déjà mises en place par d'autres entreprises.</p></div></div>
   <div class="doors">
     {% for pil in site.data.piliers %}{% assign pr = site.data.principes | where: "pilier", pil.num %}
-    <a class="door pil-{{ pil.num }}" href="{{ '/actions/' | relative_url }}?pilier={{ pil.num }}"><span class="box-label">Pilier {{ pil.num }}</span><h3>{{ pil.nom }}</h3>
+    <a class="door pil-{{ pil.num }}" href="{{ '/actions/' | relative_url }}?pilier={{ pil.num }}"><span class="pil-top">{% include icone-pilier.html n=pil.num taille=30 %}<span class="box-label">Pilier {{ pil.num }}</span></span><h3>{{ pil.nom }}</h3>
       <ul>{% for p in pr %}{% assign n = site.actions | where: "principe", p.num | size %}<li>{{ p.nom }} <b>({{ n }})</b></li>{% endfor %}</ul>
       <span class="go">Voir les actions →</span></a>
     {% endfor %}
