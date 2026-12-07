@@ -37,5 +37,9 @@
   <div><h3>Liens utiles</h3><ul>{% for r in site.data.site.ressources limit:3 %}<li><a href="{{ r.lien }}">{{ r.titre | escape }}</a></li>{% endfor %}</ul></div>
   <div><h3>Le site</h3><ul><li><a href="{{ '/actions/' | relative_url }}">Les actions</a></li><li><a href="{{ '/ressources/' | relative_url }}">Ressources</a></li></ul></div>
 </div></footer>
+<script>
+// Les liens vers d'autres sites s'ouvrent dans un nouvel onglet
+[].forEach.call(document.querySelectorAll('a[href^="http"]'),function(a){if(a.host!==location.host){a.target='_blank';a.rel='noopener'}});
+</script>
 </body>
 </html>
