@@ -72,6 +72,7 @@ collections:
         fields:
           - { name: titre, label: "Titre du site", widget: string }
           - { name: introduction, label: "Texte d'introduction", widget: text }
+          - { name: lien_impact_score, label: "Lien du bouton « Faire mon Impact Score » (laisser vide pour le masquer)", widget: string, required: false }
           - { name: bon_a_savoir, label: "Encadré « Bon à savoir » (laisser vide pour le masquer)", widget: text, required: false }
           - { name: contact_texte, label: "Texte du pied de page", widget: text }
           - name: ressources

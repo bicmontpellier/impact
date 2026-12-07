@@ -41,6 +41,8 @@ header .in{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;justify-
 .btn{display:inline-block;background:var(--coral);color:#282525;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 26px;border:0;font-size:16px;cursor:pointer}
 .btn:hover{background:#f85d52}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:70ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:-8px 0 32px}
+.cta span{color:var(--soft);font-size:15px}
 .alert{background:var(--peche);border-radius:16px;padding:14px 20px;margin:18px 0 28px;max-width:70ch}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pil{border-radius:18px;padding:20px;color:#282525;display:flex;flex-direction:column;gap:10px}
@@ -102,6 +104,7 @@ footer ul{list-style:none;padding:0;margin:0}
   <h1>{{ site.data.site.titre | escape }}</h1>
   <p class="lead">{{ site.data.site.introduction | escape }}</p>
   {% if site.data.site.bon_a_savoir != "" %}<p class="alert"><strong>Bon à savoir :</strong> {{ site.data.site.bon_a_savoir | escape }}</p>{% endif %}
+  {% if site.data.site.lien_impact_score != "" %}<p class="cta"><a class="btn" href="{{ site.data.site.lien_impact_score }}">Faire mon Impact Score</a> <span>Pour les entreprises de Montpellier Méditerranée Métropole</span></p>{% endif %}
   <h2>Les 3 piliers de l'Impact Score</h2>
   <p class="count">20 principes d'action et <span id="total"></span> actions concrètes mises en place par d'autres entreprises. Cliquez sur un principe pour voir ses actions.</p>
   <div class="pillars" id="pillars"></div>

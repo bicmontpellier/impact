@@ -1,8 +1,12 @@
 titre: "Mesurer et valoriser son impact"
-introduction: "Aujourd'hui, les entreprises sont responsables de beaucoup de flux (production, transport…) qui peuvent avoir des conséquences désastreuses sur la planète. Elles ont donc le devoir de se sensibiliser et de mettre en place des actions engagées socialement et écologiquement."
+introduction: "Créer son entreprise, c'est aussi choisir l'empreinte qu'elle laissera. Agir pour l'emploi, le climat ou le territoire renforce votre projet : il attire clients, talents et financeurs. Ce guide réunit 20 principes et plus de 120 actions concrètes, déjà menées par des entreprises d'ici, pour vous lancer pas à pas."
+lien_impact_score: "https://montpellier3m.impactscore.positive-company.eu/"
 bon_a_savoir: "Depuis avril 2023, le questionnaire Impact Score est obligatoire pour être éligible aux financements de la Région Occitanie."
 contact_texte: "Business & Innovation Centre de Montpellier Méditerranée Métropole. Une action à proposer ou une question ? L'équipe du BIC vous accompagne."
 ressources:
+  - titre: "Mon Impact Score (Métropole)"
+    texte: "Le questionnaire Impact Score réservé aux entreprises de Montpellier Méditerranée Métropole."
+    lien: "https://montpellier3m.impactscore.positive-company.eu/"
   - titre: "Mouvement Impact France"
     texte: "Le réseau des entreprises engagées et l'Impact Score."
     lien: "https://impactfrance.eco/"
