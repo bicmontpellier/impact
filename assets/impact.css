@@ -1,17 +1,14 @@
-/* Ajouts propres au site Impact, dans le style du site SECO */
+/* Ajouts propres au site Impact : uniquement des couleurs et composants du site SECO */
 .hero{margin-top:0}
 .ref .name{font-size:1.35rem}
-.pil-1{--pc:#2f5a61}.pil-2{--pc:#b5862a}.pil-3{--pc:#c9594b}
+.pil-1{--pc:var(--teal)}.pil-2{--pc:var(--sky)}.pil-3{--pc:var(--coral)}
 .door{border-top:5px solid var(--pc)}
-.door .box-label{color:var(--pc);border-color:var(--pc)}
 .door b{color:var(--ink)}
 .filters{grid-template-columns:1fr auto auto}
-.res{grid-template-columns:64px 1fr}
-.res .kind{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc)}
+.res{grid-template-columns:64px 1fr;align-items:start}
 .res details{margin-top:6px}
 .res summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:.95rem}
 .fiche{display:grid;gap:4px;margin-top:8px}
 .fiche h4{font-family:var(--display);font-size:1.05rem;margin:8px 0 0;color:var(--ink)}
 .fiche p{overflow-wrap:anywhere}
 @media(max-width:720px){.filters{grid-template-columns:1fr}}
-.res{align-items:start}
