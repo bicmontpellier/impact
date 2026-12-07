@@ -1,5 +1,5 @@
 /* Ajouts propres au site Impact : uniquement des couleurs et composants du site SECO */
-.hero{margin-top:0}
+.banner img{object-position:center 25%}
 .ref .name{font-size:1.35rem}
 .pil-1{--pc:var(--teal)}.pil-2{--pc:var(--sky)}.pil-3{--pc:var(--coral)}
 .door{border-top:5px solid var(--pc)}
