@@ -2,7 +2,7 @@
 locale: fr
 backend:
   name: github
-  repo: romL-lab/impact
+  repo: bicmontpellier/impact
   branch: main
   commit_messages:
     create: "Ajout de {{collection}} « {{slug}} »"
@@ -12,8 +12,8 @@ backend:
     deleteMedia: "Suppression du fichier {{path}}"
 media_folder: assets/uploads
 public_folder: /impact/assets/uploads
-site_url: https://roml-lab.github.io/impact/
-display_url: https://roml-lab.github.io/impact/
+site_url: https://bicmontpellier.github.io/impact/
+display_url: https://bicmontpellier.github.io/impact/
 slug:
   encoding: ascii
   clean_accents: true
